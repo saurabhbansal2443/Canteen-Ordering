@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-const dummyImage = [
+export const dummyImage = [
   "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=800",
   "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",
   "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",
@@ -14,7 +15,7 @@ const dummyImage = [
 ];
 
 const RestaurantCard = ({ data }) => {
-  const { name, rating, cuisine, address, image_url } = data || {};
+  const { id, name, rating, cuisine, address, image_url } = data || {};
   const [image, setImage] = useState(image_url);
 
   function handleError() {
@@ -46,10 +47,11 @@ const RestaurantCard = ({ data }) => {
         <p className="text-sm text-gray-600 leading-tight line-clamp-2">
           {address}
         </p>
-
-        <button className="w-full mt-3 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium py-2 rounded-lg transition-all duration-300">
-          View Menu
-        </button>
+        <Link to={`/restaurant/${id}`}>
+          <button className="w-full mt-3 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium py-2 rounded-lg transition-all duration-300">
+            View Menu
+          </button>
+        </Link>
       </div>
     </div>
   );
