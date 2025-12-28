@@ -1,14 +1,17 @@
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { useGetResaturantData } from "../Hook";
 import { dummyImage } from "../components/RestaurantCard";
+import { addItemsInCart } from "../Store/app";
 
 const RestaurantDetailas = () => {
+  const dispatch = useDispatch();
   useGetResaturantData();
   const { id } = useParams();
 
   const allRestaurantData = useSelector((state) => state.app.restaurantData);
+  
   const restaurantData = allRestaurantData.find((data) => data.id === id);
 
   const [imageUri, setImageUri] = useState(restaurantData?.image_url ?? "");
@@ -18,6 +21,10 @@ const RestaurantDetailas = () => {
     setImageUri(dummyImage[idx]);
   }
 
+  function handleClick(itemId) {
+    dispatch(addItemsInCart({ resId: id, item_id: itemId }));
+  }
+
   if (!restaurantData)
     return (
       <div className="min-h-screen flex justify-center items-center text-gray-600 text-xl">
@@ -25,7 +32,7 @@ const RestaurantDetailas = () => {
       </div>
     );
 
-  const { name, image_url, rating, cuisine, address, menu } = restaurantData;
+  const { name, rating, cuisine, address, menu } = restaurantData;
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -104,7 +111,12 @@ const RestaurantDetailas = () => {
                     </p>
                   </div>
 
-                  <button className="self-start mt-2 bg-orange-500 hover:bg-orange-600 text-white text-sm px-4 py-2 rounded-lg transition-all duration-300">
+                  <button
+                    onClick={() => {
+                      handleClick(item.item_id);
+                    }}
+                    className="self-start mt-2 bg-orange-500 hover:bg-orange-600 text-white text-sm px-4 py-2 rounded-lg transition-all duration-300"
+                  >
                     Add to Cart
                   </button>
                 </div>
